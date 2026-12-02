@@ -58,8 +58,8 @@ public class CajeroAutomatico {
         System.out.print("Introduzca una cantidad: ");
         return input.nextFloat();
     }
-    
-    public static int pedirClave(){
+
+    public static int pedirClave() {
         Scanner input = new Scanner(System.in);
         //Solicito al usuario que introduzca una clave
         System.out.print("Introduzca una clave: ");
@@ -90,7 +90,7 @@ public class CajeroAutomatico {
                         }
                         break;
                     case 3: //  Ingresar dinero
-                        if(c != null){
+                        if (c != null) {
                             System.out.print("Ingresar dinero - ");
                             c.ingresar(pedirCantidad());
                         }
@@ -102,8 +102,8 @@ public class CajeroAutomatico {
                         }
                         break;
                     case 5:
-                        if(c != null){
-                            System.out.println("Saldo de la cuenta: "+c.getSaldo());
+                        if (c != null) {
+                            System.out.println("Saldo de la cuenta: " + c.getSaldo());
                         }
                         break;
                     case 6:

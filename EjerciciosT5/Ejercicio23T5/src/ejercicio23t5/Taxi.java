@@ -35,4 +35,12 @@ public class Taxi extends Vehiculo{
     }
     
     //mostrar() y toString()
+    public void mostrar(){
+        super.mostrar();
+        System.out.println("Numero Licencia: "+numeroLicencia);
+    }
+    
+    public String toString(){
+        return super.toString()+", Numero Licencia: "+numeroLicencia;
+    }
 }
