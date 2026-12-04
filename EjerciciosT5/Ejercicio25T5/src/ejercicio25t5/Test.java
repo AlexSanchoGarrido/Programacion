@@ -142,7 +142,7 @@ como sea necesario.)
     }
 
     public static void asignarDatosServidor(Servidor s) {
-        //Le asigno los datos mediante los setters
+        //Asignacion de atributos de la clase Servidor
         float tamanioMonitor;
         do {    //Mientras que el tamaño de monitor <=14 sigo pidiendo
             tamanioMonitor = pedirFloat("Introduzca un tamanio del monitor(>14 pulgadas): ");
@@ -153,12 +153,12 @@ como sea necesario.)
         s.setTamanioMonitor(tamanioMonitor);
         s.setModeloRaton(pedirString("Introduzca el modelo del raton: "));
         s.setModeloTeclado(pedirString("Introduzca el modelo del teclado: "));
-
+        //Asignacion de atributos de la superclase Ordenador
         asignarDatosOrdenador(s);
     }
 
     public static void asignarDatosPortatil(Portatil p) {
-        //Atributos del objeto Portatil
+        //Asignacion de atributos de la clase Portatil
         p.setMarca(pedirString("Introduzca la marca: "));
         p.setPeso(pedirFloat("Introduzca peso: "));
         p.setTamanioPantalla(pedirFloat("Introduzca un tamanio de pantalla: "));
