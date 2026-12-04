@@ -4,6 +4,7 @@
  */
 package ejercicio25t5;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -34,8 +35,19 @@ como sea necesario.)
      */
     public static float pedirFloat(String mensaje) {
         Scanner input = new Scanner(System.in);
-        System.out.print(mensaje);
-        return input.nextFloat();
+        boolean entradaCorrecta = false;
+        float userInput = 0f;
+        do {
+            try {
+                System.out.print(mensaje);
+                userInput = input.nextFloat();
+                entradaCorrecta = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Error! Debe introducir un numero decimal!");
+                input.next();
+            }
+        } while (!entradaCorrecta);
+        return userInput;
     }
 
     public static String pedirString(String mensaje) {
@@ -46,8 +58,19 @@ como sea necesario.)
 
     public static int pedirInt(String mensaje) {
         Scanner input = new Scanner(System.in);
-        System.out.print(mensaje);
-        return input.nextInt();
+        boolean entradaCorrecta = false;
+        int userInput = 0;
+        do {
+            try {
+                System.out.print(mensaje);
+                userInput = input.nextInt();
+                entradaCorrecta = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Error! Debe introducir un numero entero!");
+                input.next();
+            }
+        } while (!entradaCorrecta);
+        return userInput;
     }
 
     public static void mostrarListaCPUs() {
@@ -59,12 +82,14 @@ como sea necesario.)
                            5.- Intel Core i7-13700K
                            """);
     }
-/*Para hacer push TODO quitar*/
+
+    /*Para hacer push TODO quitar*/
     public static String elegirModeloCPU() {
-        boolean opcionElegida = true;
+        boolean opcionElegida;
         String CPU = "";
         do {
             mostrarListaCPUs();
+            opcionElegida = true;
             switch (pedirInt("Elija una CPU de la lista (1-10): ")) {
                 case 1:
                     CPU = "Intel Core i5-12400F";
@@ -94,53 +119,69 @@ como sea necesario.)
         return CPU;
     }
 
-    public static float pedirPrecio() {
-        Scanner input = new Scanner(System.in);
-        float precio = 0f;
-        do {
-            System.out.print("Introduzca el precio: ");
-            precio = input.nextFloat();
+    public static void asignarDatosOrdenador(Ordenador o) {
+        int capacidadHDD;
+        float precio;
+        o.setCantidadRAM(pedirInt("Introduzca la cantidad de RAM: "));
+        do {    //Mientras que la capacidad del disco duro no sea multiplo de 5 sigo pidiendo
+            capacidadHDD = pedirInt("Introduzca la capacidad del disco duro: ");
+            if (capacidadHDD % 5 != 0) {
+                System.out.println("Error! Debe introducir una capacidad de disco duro multiplo de 5!");
+            }
+        } while (capacidadHDD % 5 != 0);
+        o.setCapacidadHDD(capacidadHDD);
+        o.setModeloCPU(elegirModeloCPU());
+        o.setModeloGPU(pedirString("Introduzca el modelo de la GPU: "));
+        do {    //Mientras el precio sea negativo sigo pidiendo
+            precio = pedirFloat("Introduzca el precio (>0): ");
             if (precio < 0) {
                 System.out.println("Error! El precio debe ser > 0!");
             }
         } while (precio < 0);
-        return precio;
-    }
-
-    public static void asignarDatosOrdenador(Servidor s) {
-        int capacidadHDD;
-        s.setCantidadRAM(pedirInt("Introduzca la cantidad de RAM: "));
-        capacidadHDD = pedirInt("Introduzca la capacidad del disco duro: ");
-        while (capacidadHDD % 5 != 0) {
-            System.out.println("Error! Debe introducir una capacidad de disco duro multiplo de 5!");
-            capacidadHDD = pedirInt("Introduzca la capacidad del disco duro: ");
-        }
-        s.setModeloCPU(elegirModeloCPU());
-        s.setModeloGPU(pedirString("Introduzca el modelo de la GPU: "));
-        s.setPrecio(pedirPrecio());
+        o.setPrecio(precio);
     }
 
     public static void asignarDatosServidor(Servidor s) {
         //Le asigno los datos mediante los setters
-        float tamanioMonitor = pedirFloat("Introduzca un tamanio del monitor(>14 pulgadas): ");
-        while (tamanioMonitor <= 14f) {
-            System.out.println("Error! Debe introducir un tamanio del monitor > 14 pulgadas!");
+        float tamanioMonitor;
+        do {    //Mientras que el tamaño de monitor <=14 sigo pidiendo
             tamanioMonitor = pedirFloat("Introduzca un tamanio del monitor(>14 pulgadas): ");
-        }
+            if (tamanioMonitor <= 14f) {
+                System.out.println("Error! Debe introducir un tamanio del monitor > 14 pulgadas!");
+            }
+        } while (tamanioMonitor <= 14f);
         s.setTamanioMonitor(tamanioMonitor);
         s.setModeloRaton(pedirString("Introduzca el modelo del raton: "));
-        s.setModeloTeclado(pedirString("Introduzca el modelo del raton: "));
+        s.setModeloTeclado(pedirString("Introduzca el modelo del teclado: "));
 
         asignarDatosOrdenador(s);
+    }
+
+    public static void asignarDatosPortatil(Portatil p) {
+        //Atributos del objeto Portatil
+        p.setMarca(pedirString("Introduzca la marca: "));
+        p.setPeso(pedirFloat("Introduzca peso: "));
+        p.setTamanioPantalla(pedirFloat("Introduzca un tamanio de pantalla: "));
+        //Atributos de la superclase Ordenador
+        asignarDatosOrdenador(p);
     }
 
     public static void main(String[] args) {
         // Creo un objeto de la clase Servidor y otro de la clase Portatil con el constructor por defecto
         Portatil p1 = new Portatil();
         Servidor s1 = new Servidor();
-
+        System.out.println("Introduzca los datos del Servidor 1: ");
         asignarDatosServidor(s1);
+        System.out.println("----------------------");
+        System.out.println("Introduzca los datos del Portatil 1:");
+        asignarDatosPortatil(p1);
+        System.out.println("----------------------");
 
+        System.out.println("Datos del portatil 1: ");
+        p1.mostrar();
+        System.out.println("----------------------");
+        System.out.println("Datos del servidor 1: ");
+        s1.mostrar();
     }
 
 }
