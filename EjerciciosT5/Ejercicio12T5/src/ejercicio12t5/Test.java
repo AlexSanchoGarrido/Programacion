@@ -24,7 +24,8 @@ public class Test {
      * que calcule la hipotenusa y otro método se encargará de mostrar los
      * resultados por la pantalla.
      */
-    public static Float pedirValor() {
+    /*Subida de ejercicios*/
+    public static float pedirValor() {
         //Creo un objeto de la clase Scanner para capturar la entrada
         Scanner input = new Scanner(System.in);
         System.out.print("Introduzca el valor: ");
@@ -37,7 +38,7 @@ public class Test {
 
         //Solicito al usuario los datos de los catetos
         for (int i = 1; i < 3; i++) {
-            System.out.print("Cateto " + i+" - ");
+            System.out.print("Cateto " + i + " - ");
             if (i == 1) {
                 c1 = pedirValor();
             } else {
