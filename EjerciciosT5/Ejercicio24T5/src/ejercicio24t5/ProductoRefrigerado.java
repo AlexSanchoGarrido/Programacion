@@ -3,12 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package ejercicio24t5;
-
+//Comentario para subida
 /**
  *
  * @author Alexis Sancho
  * @since 2 dic 2026
  */
+
 public class ProductoRefrigerado extends Producto {
 
     private int codigoSupervision;

@@ -82,6 +82,7 @@ public class Direccion {
         return ciudad;
     }
     
+    //Mostrar y toString()
     @Override
     public String toString(){
         return "Calle: "+this.calle+", Numero: "+this.numero+", Piso: "+this.piso+", Ciudad: "+this.ciudad;

@@ -9,6 +9,7 @@ package ejercicio24t5;
  * @author Alexis Sancho
  * @since 2 dic 2026
  */
+//Comentario para subida
 public class Producto {
 
     private String fechaCaducidad;

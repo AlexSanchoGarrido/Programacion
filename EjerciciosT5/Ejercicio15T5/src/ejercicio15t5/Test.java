@@ -31,7 +31,7 @@ public class Test {
         Direccion dir2 = new Direccion("Calle de la Rosa", 3, 1, "Carcaboso");
         Direccion dir3 = new Direccion("Calle de la Margarita", 54, 7, "Riolobos");
 
-        //Creo tres objetos de la clase Empleado
+        //Creo tres objetos de la clase Empleado y asigno las direcciones
         Empleado emp1 = new Empleado("Juan", 1100, dir1);
         Empleado emp2 = new Empleado("Pepe", 1600, dir2);
         Empleado emp3 = new Empleado("Luis", 600, dir3);

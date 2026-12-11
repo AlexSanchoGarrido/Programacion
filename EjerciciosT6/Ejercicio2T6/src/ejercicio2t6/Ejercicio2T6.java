@@ -20,10 +20,19 @@ public class Ejercicio2T6 {
         Profesor p1 = new Profesor("Pepe", "Redes");
         //Instancio un objeto de la subclase Alumno
         Alumno a1 = new Alumno("Juan", "1DAM");
+        //Pruebo el método saludar()
+        System.out.println("Saludo de objeto profesor: ");
+        System.out.println(p1.saludar());;
+        System.out.println("Saludo de objeto alumno: ");
+        System.out.println(a1.saludar());;
         //Polimorfismo para crear cada uno de los objetos a partir de la superclase Persona
         Persona per1;
         per1 = new Profesor("Paco", "Sistemas");
-        per1 = new 
+        System.out.println("Saludo de objeto Persona instanciada como Profesor");
+        System.out.println(per1.saludar());;
+        per1 = new Alumno("Maria", "1ASIR");
+        System.out.println("Saludo de objeto Persona instanciada como Alumno");
+        System.out.println(per1.saludar());;
     }
 
 }

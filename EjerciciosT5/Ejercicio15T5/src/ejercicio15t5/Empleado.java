@@ -58,6 +58,7 @@ public class Empleado {
         return direccion;
     }
 
+    //Mostrar y toString
     @Override
     public String toString(){
         return "Nombre: "+this.nombre+", Salario: "+this.salario+", Direccion: "+this.direccion;

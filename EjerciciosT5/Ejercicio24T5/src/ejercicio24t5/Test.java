@@ -16,7 +16,7 @@ public class Test {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // Creo un objeto de cada clase
+        // Creo un objeto de cada clase con los constructores parametrizados respectivos
         ProductoFresco pf = new ProductoFresco("15-12-2026", 2445, "02-12-2026", "España");
         ProductoRefrigerado pr = new ProductoRefrigerado("19-12-2026", 4515, 5498);
         ProductoCongelado pc = new ProductoCongelado("31-12-2026", 612345, -7.5f);
