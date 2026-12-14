@@ -43,4 +43,8 @@ public class Perro extends Canido {
     }
     //Getters y setters son los de la superclase
     //mostrar() y toString() son los de la superclase
+    @Override
+    public String toString(){
+        return super.toString()+", Perro";
+    }
 }

@@ -43,4 +43,8 @@ public class Gato extends Felino {
     }
     //Getters y setters son los de la superclase
     //mostrar() y toString() son los de la superclase
+    @Override
+    public String toString(){
+        return super.toString()+", Gato";
+    }
 }

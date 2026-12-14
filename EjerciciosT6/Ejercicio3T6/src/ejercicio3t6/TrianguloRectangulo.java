@@ -17,10 +17,6 @@ public class TrianguloRectangulo extends Triangulo {
     }
 
     //Metodos abstractos de la superclase FiguraGeomtrica y Rectangulo
-    @Override
-    public float calcularArea() {
-        return super.calcularArea();
-    }
 
     @Override
     public float calcularPerimetro() {
