@@ -20,16 +20,19 @@ public class Ejercicio3T6 {
         System.out.println(f.calcularArea());
         System.out.print("Perimetro de " + nombre + ": ");
         System.out.println(f.calcularPerimetro());
-        if (f.getClass().toString().equals("class ejercicio3t6.TrianguloRectangulo")) {
-            mostrarDatosTriangulo((Triangulo) f, nombre);
-        }
         System.out.println("-------------------------");
     }
 
-    public static void mostrarDatosTriangulo(Triangulo t, String nombre) {
+    public static void mostrarDatos(Triangulo t, String nombre) {
+        t.mostrar();
+        System.out.print("Area de " + nombre + ": ");
+        System.out.println(t.calcularArea());
+        System.out.print("Perimetro de " + nombre + ": ");
+        System.out.println(t.calcularPerimetro());
         System.out.print("Hipotenusa de " + nombre + ": ");
         System.out.println(t.calcularHipotenusa());
         System.out.println(nombre + " es un triangulo " + t.tipoTriangulo());
+        System.out.println("-------------------------");
     }
 
     public static void main(String[] args) {
