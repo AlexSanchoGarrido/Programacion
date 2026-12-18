@@ -122,7 +122,7 @@ public class Libro implements Transformable {
     //mostrar() y toString()
     public void mostrar() {
         System.out.println("Titulo: " + this.titulo);
-        System.out.println("Titulo: " + this.autor);
-        System.out.println("Titulo: " + this.genero);
+        System.out.println("Autor: " + this.autor);
+        System.out.println("Genero: " + this.genero);
     }
 }
